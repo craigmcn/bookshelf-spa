@@ -70,10 +70,9 @@ Two separate Playwright configs, intentionally not combined:
   (`workers: 1`), since it mutates a shared Postgres DB with no per-test transaction
   rollback. `bin/e2e_server`'s health-check target is `/books`, not `/` — `bookshelf-api`
   is API-only and has no root route, so `/` always 404s and would never satisfy
-  Playwright's default readiness check. In CI, the `e2e-integration` job checks out the private
-  `bookshelf-api` repo with the `BOOKSHELF_API_READ_TOKEN` repo secret (a fine-grained PAT
-  with Contents: read on it). The default `GITHUB_TOKEN` can only read this repo, so the
-  job fails with a clear error until that secret exists.
+  Playwright's default readiness check. In CI, the `e2e-integration` job checks out the public
+  `bookshelf-api` repo with the default token. No PAT needed: Dependabot PRs can't read
+  Actions secrets, so a token secret would fail every one of them.
 
 **Known gap found via the real-api suite (fixed as part of adding it, 2026-08):**
 `AdminUsersPage`'s "Save" button used to compute role IDs from the alphabetically-sorted
