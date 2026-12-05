@@ -47,12 +47,14 @@ jobs:
         with:
           path: bookshelf-spa
 
-      # bookshelf-api is public, so the default token can read it; a PAT secret
-      # would also be invisible to Dependabot PRs and fail them.
+      # Public repo, so no PAT (Dependabot PRs can't read secrets). Pinned to the last
+      # commit before bookshelf-api#109 moved routes to /api/v1; drop the ref once
+      # this app's client moves to that contract (#40).
       - name: Checkout bookshelf-api
         uses: actions/checkout@v4
         with:
           repository: craigmcn/bookshelf-api
+          ref: 1307a35f47a976eba569e881c9fc65c7b0c70abe
           path: bookshelf-api
 
       - name: Install packages

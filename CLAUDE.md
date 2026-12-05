@@ -72,7 +72,9 @@ Two separate Playwright configs, intentionally not combined:
   is API-only and has no root route, so `/` always 404s and would never satisfy
   Playwright's default readiness check. In CI, the `e2e-integration` job checks out the public
   `bookshelf-api` repo with the default token. No PAT needed: Dependabot PRs can't read
-  Actions secrets, so a token secret would fail every one of them.
+  Actions secrets, so a token secret would fail every one of them. The checkout is pinned
+  (`ref:`) to the last bookshelf-api commit before its routes moved to `/api/v1`
+  (bookshelf-api#109); unpin it as part of #40, which moves this app's client to that contract.
 
 **Known gap found via the real-api suite (fixed as part of adding it, 2026-08):**
 `AdminUsersPage`'s "Save" button used to compute role IDs from the alphabetically-sorted
